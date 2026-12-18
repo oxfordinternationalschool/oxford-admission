@@ -5,295 +5,405 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Oxford International School xodimlari uchun beydjik arizasi.">
 <meta property="og:title" content="Beydjik uchun ariza | Oxford International School">
-<meta property="og:description" content="Beydjigingiz yo'q bo'lsa va ro'yxatda bo'lmasangiz, arizani to'ldiring.">
+<meta property="og:description" content="Beydjigingiz yo'q bo'lsa, shu yerda ariza qoldiring.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="../logo.png">
 <title>Beydjik uchun ariza | Oxford International School</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="badge_staff.webp">
+<link rel="preload" as="image" href="badge_teacher.webp">
 <style>
   :root {
-    --ink: #14172b; --muted: #646a80; --faint: #9a9fb2; --line: #e4e6ee; --field: #f4f5f8;
-    --navy: #161a78; --red: #d23f28; --err: #c62828; --ok: #138a55;
+    --ink: #121426; --muted: #6b7086; --faint: #a3a7b8; --line: #e8e9f0; --field: #f3f4f8;
+    --navy: #161a78; --red: #d23f28; --green: #12895a; --amber: #b7791f;
+    --ease: cubic-bezier(.22, .9, .24, 1);
     --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.45; }
-  .page { max-width: 480px; margin: 0 auto; padding: 0 20px calc(40px + env(safe-area-inset-bottom)); }
-  button { font: inherit; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.45;
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 0 22px; }
 
-  header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
-  header .page { display: flex; align-items: center; gap: 10px; height: 60px; padding-bottom: 0; }
-  header img { width: 34px; height: 34px; object-fit: contain; }
-  header .nm { font-weight: 700; font-size: 14px; line-height: 1.15; flex: 1; min-width: 0; }
-  header .nm small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
-  .btn { border: 0; cursor: pointer; border-radius: 10px; font-weight: 600; white-space: nowrap; }
-  .btn-sm { background: var(--navy); color: #fff; padding: 9px 13px; font-size: 14px; }
-  .btn-main { width: 100%; background: var(--navy); color: #fff; padding: 15px; font-size: 16px; margin-top: 8px; }
-  .btn-main[disabled] { opacity: .6; }
-  .btn-sec { background: var(--field); color: var(--ink); padding: 13px 18px; font-size: 15px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  header .wrap { display: flex; align-items: center; gap: 10px; height: 58px; }
+  header img { width: 32px; height: 32px; object-fit: contain; }
+  header .nm { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
+  header .nm small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+  .ghost { border: 0; background: var(--field); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+           transition: transform .15s var(--ease), background .2s; opacity: 0; pointer-events: none; }
+  .has-apps .ghost { opacity: 1; pointer-events: auto; }
+  .ghost:active { transform: scale(.95); }
 
-  h1 { font-size: 24px; line-height: 1.2; margin: 26px 0 6px; letter-spacing: -.01em; }
-  .lead { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+  .bar { display: flex; gap: 5px; margin: 6px 0 0; }
+  .bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; position: relative; }
+  .bar i::after { content: ""; position: absolute; inset: 0; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+  .bar i.on::after { transform: scaleX(1); }
 
-  .f { margin-bottom: 16px; }
-  .f > label, .lbl { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-  .in { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1.5px solid var(--field);
-        border-radius: 10px; padding: 13px 14px; outline: none; }
-  .in::placeholder { color: var(--faint); }
-  .in:focus { background: #fff; border-color: var(--navy); }
-  .f.bad .in { border-color: var(--err); background: #fff; }
-  .err { display: none; color: var(--err); font-size: 13px; margin-top: 5px; }
-  .f.bad .err { display: block; }
-  .tel { display: flex; align-items: center; background: var(--field); border: 1.5px solid var(--field); border-radius: 10px; }
-  .tel:focus-within { background: #fff; border-color: var(--navy); }
-  .f.bad .tel { border-color: var(--err); background: #fff; }
-  .tel span { padding-left: 14px; color: var(--muted); }
-  .tel .in { background: transparent; border: 0; padding-left: 8px; }
+  /* qadamlar */
+  .view { display: none; } .view.on { display: block; animation: fade .35s var(--ease); }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .viewport { overflow: hidden; margin: 0 -22px; }
+  .track { display: flex; transition: transform .5s var(--ease); will-change: transform; }
+  .step { flex: 0 0 100%; padding: 34px 22px 30px; min-width: 0; transition: opacity .35s var(--ease); }
+  .step:not(.cur) { opacity: 0; }
+  .q { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .step h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 6px; font-weight: 700; }
+  .step p.sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+  .in { width: 100%; font: inherit; font-size: 19px; font-weight: 500; color: var(--ink); background: var(--field); border: 2px solid transparent;
+        border-radius: 14px; padding: 15px 16px; outline: none; transition: border-color .2s, background .2s, box-shadow .2s; }
+  .in::placeholder { color: var(--faint); font-weight: 400; }
+  .in:focus { background: #fff; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(22,26,120,.08); }
+  .shake { animation: shake .4s var(--ease); }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .msg { min-height: 20px; margin: 8px 2px 0; font-size: 13.5px; color: var(--red); }
+  .tel { display: flex; align-items: center; gap: 0; background: var(--field); border: 2px solid transparent; border-radius: 14px; transition: border-color .2s, background .2s, box-shadow .2s; }
+  .tel:focus-within { background: #fff; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(22,26,120,.08); }
+  .tel span { padding-left: 16px; font-size: 19px; font-weight: 500; color: var(--muted); }
+  .tel .in { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-left: 8px; }
 
-  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .types input { position: absolute; opacity: 0; pointer-events: none; }
-  .types label { display: block; cursor: pointer; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; }
-  .types label b { display: block; font-size: 14px; letter-spacing: .06em; }
-  .types label span { display: block; font-size: 12.5px; color: var(--muted); }
-  .types input:checked + label { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
-  .types input:checked + label b { color: var(--c); }
-  .types input:focus-visible + label { outline: 2px solid var(--navy); outline-offset: 2px; }
-  .f.bad .types label { border-color: var(--err); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { border: 0; background: var(--field); border-radius: 999px; padding: 9px 13px; font-size: 14px; font-weight: 500; cursor: pointer;
+          transition: transform .15s var(--ease), background .2s, color .2s; }
+  .chip:active { transform: scale(.94); }
+  .chip.on { background: var(--navy); color: #fff; }
 
-  /* beydjik ko'rinishi */
-  .prev { display: flex; gap: 14px; align-items: center; background: var(--field); border-radius: 12px; padding: 12px; margin: 4px 0 14px; }
-  .prev p { margin: 0; font-size: 13px; color: var(--muted); }
-  .prev p b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
-  .badge { width: 112px; flex: none; aspect-ratio: 80.8 / 130.3; position: relative; border-radius: 6px; overflow: hidden;
-           container-type: inline-size; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 6px 16px rgba(20,23,43,.12); }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .type { border: 2px solid var(--line); background: #fff; border-radius: 18px; padding: 14px 12px 12px; cursor: pointer; text-align: center;
+          transition: transform .2s var(--ease), border-color .2s, box-shadow .2s; }
+  .type:active { transform: scale(.97); }
+  .type .mini { width: 74px; margin: 0 auto 10px; aspect-ratio: 80.8 / 130.3; border-radius: 6px; overflow: hidden;
+                box-shadow: 0 2px 8px rgba(18,20,38,.14); transition: transform .3s var(--ease); }
+  .type .mini img { width: 100%; height: 100%; display: block; }
+  .type b { display: block; font-size: 15px; letter-spacing: .04em; }
+  .type small { display: block; color: var(--muted); font-size: 12.5px; }
+  .type.on { border-color: var(--c); box-shadow: 0 10px 24px -12px var(--c); }
+  .type.on .mini { transform: translateY(-3px) rotate(-2deg); }
+  .type.on b { color: var(--c); }
+
+  .next { margin-top: 22px; width: 100%; border: 0; border-radius: 14px; background: var(--navy); color: #fff; padding: 16px; font-size: 16.5px; font-weight: 600;
+          cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s var(--ease), opacity .2s, background .2s; }
+  .next:active { transform: scale(.98); }
+  .next[disabled] { opacity: .55; }
+  .next svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+  .next:hover svg { transform: translateX(3px); }
+  .back { border: 0; background: none; color: var(--muted); font-size: 14.5px; font-weight: 500; padding: 12px 4px; cursor: pointer; margin-top: 6px; }
+
+  /* beydjik */
+  .badge { position: relative; aspect-ratio: 80.8 / 130.3; border-radius: 7px; overflow: hidden; container-type: inline-size; background: #fff;
+           box-shadow: 0 1px 2px rgba(0,0,0,.1), 0 16px 36px -14px rgba(18,20,38,.35); }
   .badge img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .badge img.t { display: none; }
-  .is-t .badge img.t { display: block; }
   .badge .x { position: absolute; left: 35.27%; font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-weight: 700;
               text-transform: uppercase; white-space: nowrap; line-height: 1; }
   .badge .n { color: #0c0c0e; font-size: 7.85cqw; -webkit-text-stroke: .28cqw #0c0c0e; }
   .badge .n1 { top: 50.3%; } .badge .n2 { top: 56.45%; }
-  .badge .p { top: 64.1%; font-size: 5.95cqw; color: rgb(22,28,130); -webkit-text-stroke: .2cqw currentColor; }
-  .is-t .badge .p { color: rgb(210,66,44); }
-  .badge .ph { opacity: .25; }
+  .badge .p { top: 64.1%; font-size: 5.95cqw; -webkit-text-stroke: .2cqw currentColor; }
+  .review { display: flex; gap: 18px; align-items: center; }
+  .review .badge { width: 132px; flex: none; animation: pop .55s var(--ease) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+  .facts { flex: 1; min-width: 0; margin: 0; }
+  .facts div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .facts div:last-child { border: 0; }
+  .facts dt { font-size: 12px; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 6px; }
+  .facts dd button { border: 0; background: none; color: var(--navy); font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; flex: none; }
+  .err-box { display: none; margin-top: 12px; color: var(--red); font-size: 14px; }
 
-  .note { color: var(--faint); font-size: 12.5px; margin: 10px 0 0; text-align: center; }
-  .formerr { display: none; margin-top: 10px; color: var(--err); font-size: 14px; }
-  .hp { position: absolute; left: -9999px; }
+  /* holat */
+  .st-top { text-align: center; padding: 30px 0 8px; }
+  .st-top .badge { width: 168px; margin: 0 auto 22px; animation: pop .6s var(--ease) both; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .pill.wait { background: #fdf3e1; color: var(--amber); }
+  .pill.ready { background: #e3f4ec; color: var(--green); }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill.wait .dot { animation: breathe 1.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .25; transform: scale(.7); } }
+  .st-top h1 { font-size: 27px; letter-spacing: -.02em; margin: 0 0 8px; line-height: 1.15; }
+  .st-top p { color: var(--muted); margin: 0 auto; max-width: 330px; font-size: 15px; }
+  .check { display: inline-block; width: 16px; height: 16px; }
+  .check path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: draw .5s .2s var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .mine { margin: 30px 0 10px; }
+  .mine h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+  .app { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .app .badge { width: 34px; flex: none; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .app .who { flex: 1; min-width: 0; }
+  .app b { display: block; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app span { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app .pill { margin: 0; font-size: 12px; padding: 4px 9px; }
+  .newbtn { margin-top: 18px; }
+  .hint { text-align: center; color: var(--faint); font-size: 12.5px; margin: 18px 0 30px; }
 
-  /* yuborilgandan keyin */
-  .done { display: none; padding: 30px 0 6px; text-align: center; }
-  .sent .form { display: none; } .sent .done { display: block; }
-  .done .badge { width: 150px; margin: 0 auto 20px; }
-  .done h2 { margin: 0 0 6px; font-size: 22px; }
-  .done p { margin: 0 auto 18px; color: var(--muted); font-size: 15px; max-width: 320px; }
-  .steps { display: flex; justify-content: center; gap: 6px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 13px; }
-  .steps li { padding: 5px 10px; border-radius: 999px; background: var(--field); color: var(--muted); }
-  .steps li.ok { background: #e4f4ec; color: var(--ok); font-weight: 600; }
-  .steps li.now { background: #fff4d6; color: #8a6512; font-weight: 600; }
-
-  /* ro'yxat */
-  .list { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 22px; }
-  .list h2 { font-size: 19px; margin: 0; }
-  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
-  .meta span { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .meta span i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 5px; vertical-align: 1px; }
-  .search { margin-bottom: 10px; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-  .tab { border: 0; background: transparent; color: var(--muted); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; }
-  .tab.on { background: var(--field); color: var(--ink); font-weight: 600; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  .row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-  .row .who { flex: 1; min-width: 0; }
-  .row b { display: block; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row span { display: block; color: var(--muted); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .row em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--c); flex: none; }
-  .row.new { background: #fff8e1; }
-  .empty { padding: 20px 0; color: var(--muted); font-size: 14px; }
-  .upd { color: var(--faint); font-size: 12.5px; margin-top: 10px; }
-  footer { color: var(--faint); font-size: 12px; text-align: center; margin-top: 30px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<header><div class="page">
-  <img src="../logo.png" alt="">
-  <div class="nm">Oxford International School<small>Xodimlar beydjigi</small></div>
-  <button class="btn btn-sm" id="topBtn" type="button">Ariza yuborish</button>
-</div></header>
+<header>
+  <div class="wrap">
+    <img src="../logo.png" alt="">
+    <div class="nm">Oxford International School<small>Xodimlar beydjigi</small></div>
+    <button class="ghost" id="topNew" type="button">+ Yana ariza</button>
+  </div>
+</header>
 
-<main class="page" id="app">
-  <section class="form">
-    <h1>Beydjik uchun ariza</h1>
-    <p class="lead">Beydjigingiz yo'q bo'lsa va ismingiz pastdagi ro'yxatda bo'lmasa, shu arizani to'ldiring.</p>
-
-    <form id="f" novalidate autocomplete="on">
-      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="f" data-f="ism">
-        <label for="ism">Ism va familiya</label>
-        <input class="in" id="ism" maxlength="60" placeholder="Aziza Ixtiyorova" autocomplete="name" autocapitalize="words">
-        <div class="err">Ism va familiyani lotin harflarida to'liq yozing.</div>
-      </div>
-      <div class="f" data-f="lavozim">
-        <label for="lavozim">Lavozim (inglizcha)</label>
-        <input class="in" id="lavozim" maxlength="60" list="lv" placeholder="Math Teacher" autocapitalize="words">
-        <datalist id="lv">
-          <option>Math Teacher</option><option>English Teacher</option><option>Physics Teacher</option><option>Chemistry Teacher</option>
-          <option>Biology Teacher</option><option>History Teacher</option><option>IT Teacher</option><option>Russian Language Teacher</option>
-          <option>Uzbek Language &amp; Literature Teacher</option><option>Primary School Teacher</option><option>Assistant Teacher</option>
-          <option>PE Teacher</option><option>Mentor</option><option>Inspector</option><option>Librarian</option><option>Doctor</option>
-          <option>Psychologist</option><option>Admin</option><option>Accountant</option><option>Cashier</option>
-        </datalist>
-        <div class="err">Lavozimni yozing.</div>
-      </div>
-      <div class="f" data-f="tur">
-        <span class="lbl">Beydjik turi</span>
-        <div class="types">
-          <input type="radio" name="tur" id="tT" value="Teacher"><label for="tT" style="--c: var(--red)"><b>TEACHER</b><span>O'qituvchi, murabbiy</span></label>
-          <input type="radio" name="tur" id="tS" value="Staff"><label for="tS" style="--c: var(--navy)"><b>STAFF</b><span>Boshqa xodimlar</span></label>
+<main class="wrap">
+  <!-- ARIZA -->
+  <section class="view" id="wiz">
+    <div class="bar" id="bar"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="viewport">
+      <form class="track" id="track" novalidate autocomplete="on">
+        <div class="step">
+          <p class="q">1 / 5</p>
+          <h2>Ismingiz va familiyangiz</h2>
+          <p class="sub">Lotin harflarida, beydjikda qanday yozilishi kerak bo'lsa shunday.</p>
+          <input class="in" id="ism" maxlength="60" placeholder="Aziza Ixtiyorova" autocomplete="name" autocapitalize="words" enterkeyhint="next">
+          <div class="msg" id="m0"></div>
+          <button class="next" type="button" data-next>Davom etish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <div class="err">Beydjik turini tanlang.</div>
-      </div>
-      <div class="f" data-f="telefon">
-        <label for="telefon">Telefon</label>
-        <div class="tel"><span>+998</span><input class="in" id="telefon" inputmode="numeric" maxlength="12" placeholder="90 123 45 67" autocomplete="tel-national"></div>
-        <div class="err">Raqamni to'liq yozing (9 ta raqam).</div>
-      </div>
 
-      <div class="prev">
-        <div class="badge" id="badge">
-          <img src="badge_staff.webp" alt=""><img class="t" src="badge_teacher.webp" alt="">
-          <div class="x n n1 ph">ISM</div><div class="x n n2 ph">FAMILIYA</div><div class="x p ph">LAVOZIM</div>
+        <div class="step">
+          <p class="q">2 / 5</p>
+          <h2>Lavozimingiz</h2>
+          <p class="sub">Inglizcha yozing yoki pastdan tanlang.</p>
+          <input class="in" id="lavozim" maxlength="60" placeholder="Math Teacher" autocapitalize="words" enterkeyhint="next">
+          <div class="chips" id="chips"></div>
+          <div class="msg" id="m1"></div>
+          <button class="next" type="button" data-next>Davom etish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="back" type="button" data-back>Orqaga</button>
         </div>
-        <p><b>Beydjikda shunday chiqadi</b>Yozganingizni tekshiring: beydjikka aynan shu matn bosiladi.</p>
-      </div>
 
-      <button class="btn btn-main" id="sub" type="submit">Yuborish</button>
-      <div class="formerr" id="ferr">Ariza yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.</div>
-      <p class="note">Telefon raqamingizni faqat ma'muriyat ko'radi.</p>
-    </form>
+        <div class="step">
+          <p class="q">3 / 5</p>
+          <h2>Beydjik turi</h2>
+          <p class="sub">O'qituvchi va murabbiylar uchun Teacher, qolganlar uchun Staff.</p>
+          <div class="types">
+            <button class="type" type="button" data-tur="Teacher" style="--c: var(--red)"><div class="mini"><img src="badge_teacher.webp" alt=""></div><b>TEACHER</b><small>O'qituvchi</small></button>
+            <button class="type" type="button" data-tur="Staff" style="--c: var(--navy)"><div class="mini"><img src="badge_staff.webp" alt=""></div><b>STAFF</b><small>Boshqa xodim</small></button>
+          </div>
+          <div class="msg" id="m2"></div>
+          <button class="back" type="button" data-back>Orqaga</button>
+        </div>
+
+        <div class="step">
+          <p class="q">4 / 5</p>
+          <h2>Telefon raqamingiz</h2>
+          <p class="sub">Kerak bo'lsa siz bilan bog'lanish uchun. Raqamni faqat ma'muriyat ko'radi.</p>
+          <div class="tel"><span>+998</span><input class="in" id="telefon" inputmode="numeric" maxlength="12" placeholder="90 123 45 67" autocomplete="tel-national" enterkeyhint="next"></div>
+          <div class="msg" id="m3"></div>
+          <button class="next" type="button" data-next>Davom etish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="back" type="button" data-back>Orqaga</button>
+        </div>
+
+        <div class="step">
+          <p class="q">5 / 5</p>
+          <h2>Tekshiring</h2>
+          <p class="sub">Beydjikka aynan shu matn bosiladi.</p>
+          <div class="review">
+            <div class="badge" id="pv"></div>
+            <dl class="facts">
+              <div><dt>Ism va familiya</dt><dd><span id="r0"></span><button type="button" data-go="0">O'zgartirish</button></dd></div>
+              <div><dt>Lavozim</dt><dd><span id="r1"></span><button type="button" data-go="1">O'zgartirish</button></dd></div>
+              <div><dt>Turi</dt><dd><span id="r2"></span><button type="button" data-go="2">O'zgartirish</button></dd></div>
+              <div><dt>Telefon</dt><dd><span id="r3"></span><button type="button" data-go="3">O'zgartirish</button></dd></div>
+            </dl>
+          </div>
+          <button class="next" type="button" id="send">Arizani yuborish</button>
+          <div class="err-box" id="err">Ariza yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.</div>
+          <button class="back" type="button" data-back>Orqaga</button>
+          <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px"><input id="website" tabindex="-1" autocomplete="off"></div>
+        </div>
+      </form>
+    </div>
   </section>
 
-  <section class="done" aria-live="polite">
-    <div class="badge" id="badge2"></div>
-    <h2>Your badge is in progress</h2>
-    <p>Arizangiz qabul qilindi. Tasdiqlangandan keyin ismingiz pastdagi ro'yxatda chiqadi.</p>
-    <ol class="steps"><li class="ok">Yuborildi</li><li class="now">Tasdiqlash</li><li>Tayyor</li></ol>
-    <button class="btn btn-sec" id="again" type="button">Yana ariza yuborish</button>
+  <!-- HOLAT -->
+  <section class="view" id="stat">
+    <div class="st-top">
+      <div class="badge" id="sb"></div>
+      <div id="stPill"></div>
+      <h1 id="stTitle"></h1>
+      <p id="stText"></p>
+    </div>
+    <div class="mine" id="mine"></div>
+    <button class="next newbtn" type="button" id="newApp">+ Yana ariza yuborish</button>
+    <p class="hint">Bu sahifa holatni o'zi yangilab turadi.</p>
   </section>
-
-  <section class="list">
-    <div class="meta"><h2>Tasdiqlangan ro'yxat</h2><span><i></i><b id="cnt">–</b> kishi</span></div>
-    <input class="in search" id="q" placeholder="Ismingizni qidiring" autocomplete="off">
-    <div class="tabs"><button class="tab on" data-t="">Hammasi</button><button class="tab" data-t="Teacher">Teacher</button><button class="tab" data-t="Staff">Staff</button></div>
-    <ul id="list"><li class="empty">Yuklanmoqda…</li></ul>
-    <div class="upd" id="upd"></div>
-  </section>
-  <footer>Oxford International School</footer>
 </main>
 
 <script>
 (function () {
   var API_URL = 'https://script.google.com/macros/s/AKfycbzM8xeaOtZKrAhyoUfgq4KhA-UbWH3XiB8YvVigXDHVegn-g3LQUARrqrFwhbDBIAJA8g/exec';
+  var KEY = 'ois_beydjik_arizalar';
+  var LAV = ['Math Teacher', 'English Teacher', 'Physics Teacher', 'Chemistry Teacher', 'Biology Teacher', 'IT Teacher', 'Primary School Teacher', 'Assistant Teacher', 'Mentor', 'Admin'];
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var app = $('#app'), form = $('#f'), badge = $('#badge'), tel = $('#telefon');
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var track = $('#track'), steps = $$('.step'), bars = $$('#bar i');
+  var st = { i: 0, ism: '', lavozim: '', tur: '', tel: '' };
 
-  /* beydjik ko'rinishi */
+  /* ---------- saqlangan arizalar ---------- */
+  function mine() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } }
+  function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (_) {} }
+
+  /* ---------- beydjik chizish ---------- */
+  function badgeHTML(a) {
+    var t = a.tur === 'Teacher';
+    return '<img src="badge_' + (t ? 'teacher' : 'staff') + '.webp" alt=""><div class="x n n1"></div><div class="x n n2"></div>' +
+           '<div class="x p" style="color:' + (t ? 'rgb(210,66,44)' : 'rgb(22,28,130)') + '"></div>';
+  }
   function fit(el, max) {
     el.style.fontSize = '';
     var fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > max && fs > 3) { fs -= 0.25; el.style.fontSize = fs + 'px'; }
+    while (el.scrollWidth > max && fs > 2) { fs -= 0.25; el.style.fontSize = fs + 'px'; }
     return fs;
   }
-  function paint(b) {
-    var p = $('#ism').value.trim().split(/\s+/).filter(Boolean), lav = $('#lavozim').value.trim();
-    var n1 = $('.n1', b), n2 = $('.n2', b), pp = $('.p', b), max = b.clientWidth * 0.604;
-    n1.textContent = p[0] || 'ISM'; n2.textContent = p.length ? p.slice(1).join(' ') : 'FAMILIYA'; pp.textContent = lav || 'LAVOZIM';
-    n1.classList.toggle('ph', !p.length); n2.classList.toggle('ph', !p.length); pp.classList.toggle('ph', !lav);
-    var s = Math.min(fit(n1, max), fit(n2, max)); n1.style.fontSize = n2.style.fontSize = s + 'px';
-    fit(pp, max);
+  function drawBadge(el, a) {
+    el.innerHTML = badgeHTML(a);
+    var p = a.ism.split(' '), max = el.clientWidth * 0.604;
+    $('.n1', el).textContent = p[0] || ''; $('.n2', el).textContent = p.slice(1).join(' '); $('.p', el).textContent = a.lavozim;
+    if (!max) return;
+    var s = Math.min(fit($('.n1', el), max), fit($('.n2', el), max));
+    $('.n1', el).style.fontSize = $('.n2', el).style.fontSize = s + 'px';
+    fit($('.p', el), max);
   }
-  ['ism', 'lavozim'].forEach(function (k) { $('#' + k).addEventListener('input', function () { bad(k, false); paint(badge); }); });
-  form.querySelectorAll('input[name=tur]').forEach(function (r) {
-    r.addEventListener('change', function () { app.classList.toggle('is-t', r.value === 'Teacher'); bad('tur', false); });
+
+  /* ---------- qadamlar ---------- */
+  function go(i, noFocus) {
+    st.i = i;
+    track.style.transform = 'translateX(' + (-100 * i) + '%)';
+    steps.forEach(function (s, k) { s.classList.toggle('cur', k === i); s.setAttribute('aria-hidden', k !== i); s.inert = k !== i; });
+    bars.forEach(function (b, k) { b.classList.toggle('on', k <= i); });
+    if (i === 4) review();
+    if (!noFocus) setTimeout(function () { var f = $('.in', steps[i]); if (f && matchMedia('(hover: hover)').matches) f.focus({ preventScroll: true }); }, 420);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function fail(k, text, el) { $('#m' + k).textContent = text; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  function tidy(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function nice(s) { return (s === s.toUpperCase() || s === s.toLowerCase()) ? s.toLowerCase().replace(/(^|[\s\-])\S/g, function (m) { return m.toUpperCase(); }) : s; }
+  function check(i) {
+    if (i === 0) {
+      var v = nice(tidy($('#ism').value));
+      if (/[а-яё]/i.test(v)) return fail(0, 'Lotin harflarida yozing.', $('#ism')), false;
+      if (v.split(' ').length < 2) return fail(0, 'Ism va familiyani birga yozing.', $('#ism')), false;
+      st.ism = v; $('#ism').value = v;
+    }
+    if (i === 1) { var l = tidy($('#lavozim').value); if (l.length < 2) return fail(1, 'Lavozimni yozing yoki tanlang.', $('#lavozim')), false; st.lavozim = l; }
+    if (i === 2 && !st.tur) return fail(2, 'Birini tanlang.', $('.types')), false;
+    if (i === 3) { var d = $('#telefon').value.replace(/\D/g, ''); if (d.length !== 9) return fail(3, '9 ta raqamni to\'liq yozing.', $('.tel')), false; st.tel = $('#telefon').value; }
+    return true;
+  }
+  $$('[data-next]').forEach(function (b) { b.addEventListener('click', function () { if (check(st.i)) go(st.i + 1); }); });
+  $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { go(Math.max(0, st.i - 1)); }); });
+  $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
+  ['ism', 'lavozim', 'telefon'].forEach(function (id, k) {
+    var el = $('#' + id);
+    el.addEventListener('input', function () { $('#m' + (k === 2 ? 3 : k)).textContent = ''; });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (check(st.i)) go(st.i + 1); } });
   });
+  track.addEventListener('submit', function (e) { e.preventDefault(); });
+
+  var chips = $('#chips');
+  chips.innerHTML = LAV.map(function (l) { return '<button class="chip" type="button">' + l + '</button>'; }).join('');
+  $$('.chip', chips).forEach(function (c) {
+    c.addEventListener('click', function () {
+      $('#lavozim').value = c.textContent; $('#m1').textContent = '';
+      $$('.chip', chips).forEach(function (x) { x.classList.toggle('on', x === c); });
+      if (/Teacher/.test(c.textContent) && !st.tur) pick('Teacher', true);
+      setTimeout(function () { if (check(1)) go(2); }, 220);
+    });
+  });
+  $('#lavozim').addEventListener('input', function () { $$('.chip', chips).forEach(function (x) { x.classList.toggle('on', x.textContent === $('#lavozim').value); }); });
+
+  function pick(t, quiet) {
+    st.tur = t; $('#m2').textContent = '';
+    $$('.type').forEach(function (b) { b.classList.toggle('on', b.dataset.tur === t); });
+    if (!quiet) setTimeout(function () { go(3); }, 320);
+  }
+  $$('.type').forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.tur); }); });
+
+  var tel = $('#telefon');
   tel.addEventListener('input', function () {
     var d = tel.value.replace(/\D/g, '');
     if (d.indexOf('998') === 0 && d.length > 9) d = d.slice(3);
     d = d.slice(0, 9);
     tel.value = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(' ');
-    bad('telefon', false);
   });
-  function bad(k, v) { $('[data-f="' + k + '"]').classList.toggle('bad', v); }
-  function tidy(s) { return s.replace(/\s+/g, ' ').trim(); }
-  function nice(s) { return (s === s.toUpperCase() || s === s.toLowerCase()) ? s.toLowerCase().replace(/(^|[\s\-])\S/g, function (m) { return m.toUpperCase(); }) : s; }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault(); $('#ferr').style.display = 'none';
-    var d = { ism: nice(tidy($('#ism').value)), lavozim: tidy($('#lavozim').value),
-              tur: (form.querySelector('input[name=tur]:checked') || {}).value || '', telefon: tel.value.replace(/\D/g, ''), website: form.website.value };
-    var ok = true;
-    if (d.ism.split(' ').length < 2 || /[а-яё]/i.test(d.ism)) { bad('ism', true); ok = false; }
-    if (d.lavozim.length < 2) { bad('lavozim', true); ok = false; }
-    if (!d.tur) { bad('tur', true); ok = false; }
-    if (d.telefon.length !== 9) { bad('telefon', true); ok = false; }
-    if (!ok) { var x = $('.f.bad'); x.scrollIntoView({ behavior: 'smooth', block: 'center' }); var i = $('input', x); if (i && i.type !== 'radio') i.focus({ preventScroll: true }); return; }
-    d.telefon = '+998 ' + tel.value;
-    var btn = $('#sub'); btn.disabled = true; btn.textContent = 'Yuborilmoqda…';
-    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+  function review() {
+    $('#r0').textContent = st.ism; $('#r1').textContent = st.lavozim; $('#r2').textContent = st.tur; $('#r3').textContent = '+998 ' + st.tel;
+    requestAnimationFrame(function () { drawBadge($('#pv'), st); });
+  }
+
+  $('#send').addEventListener('click', function () {
+    var btn = this; btn.disabled = true; btn.textContent = 'Yuborilmoqda…'; $('#err').style.display = 'none';
+    var body = { ism: st.ism, lavozim: st.lavozim, tur: st.tur, telefon: '+998 ' + st.tel, website: $('#website').value };
+    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw 0;
-        var b2 = $('#badge2'); b2.innerHTML = badge.innerHTML; app.classList.add('sent'); paint(b2);
-        $('#topBtn').textContent = 'Yana ariza';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(load, 1500);
+        var a = mine(); a.unshift({ ism: st.ism, lavozim: st.lavozim, tur: st.tur, t: Date.now(), ready: false }); save(a);
+        showStatus(); poll();
       })
-      .catch(function () { $('#ferr').style.display = 'block'; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Yuborish'; });
+      .catch(function () { $('#err').style.display = 'block'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Arizani yuborish'; });
   });
 
-  function reset() {
-    form.reset(); app.classList.remove('sent', 'is-t');
-    document.querySelectorAll('.f.bad').forEach(function (f) { f.classList.remove('bad'); });
-    $('#topBtn').textContent = 'Ariza yuborish'; paint(badge);
+  /* ---------- holat ---------- */
+  function pill(r) {
+    return r ? '<span class="pill ready"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 5"/></svg>Ready</span>'
+             : '<span class="pill wait"><span class="dot"></span>In progress</span>';
+  }
+  function showStatus() {
+    var a = mine(); if (!a.length) return showWizard();
+    document.body.classList.add('has-apps');
+    $('#wiz').classList.remove('on'); $('#stat').classList.add('on');
+    var cur = a[0];
+    $('#stPill').innerHTML = pill(cur.ready);
+    $('#stTitle').textContent = cur.ready ? 'Your badge is ready' : 'Your badge is in progress';
+    $('#stText').textContent = cur.ready ? 'Beydjigingiz tayyor. Uni ma\'muriyatdan olib ketishingiz mumkin.'
+                                         : 'Arizangiz qabul qilindi. Beydjik tayyor bo\'lgach, holat shu yerda "Ready" ga o\'zgaradi.';
+    requestAnimationFrame(function () { drawBadge($('#sb'), cur); });
+    var rest = a.slice(1);
+    $('#mine').innerHTML = rest.length ? '<h3>Oldingi arizalaringiz</h3>' + rest.map(function (x, k) {
+      return '<div class="app"><div class="badge" data-k="' + (k + 1) + '"></div><div class="who"><b></b><span></span></div>' + pill(x.ready) + '</div>';
+    }).join('') : '';
+    $$('#mine .app').forEach(function (row, k) {
+      var x = rest[k]; $('b', row).textContent = x.ism; $('span', row).textContent = x.lavozim;
+      $('.badge', row).innerHTML = '<img src="badge_' + (x.tur === 'Teacher' ? 'teacher' : 'staff') + '.webp" alt="">';
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  $('#again').addEventListener('click', reset);
-  $('#topBtn').addEventListener('click', reset);
+  function showWizard() {
+    $('#stat').classList.remove('on'); $('#wiz').classList.add('on');
+    st = { i: 0, ism: '', lavozim: '', tur: '', tel: '' };
+    $('#track').reset && $('#track').reset();
+    ['ism', 'lavozim', 'telefon'].forEach(function (id) { $('#' + id).value = ''; });
+    $$('.msg').forEach(function (m) { m.textContent = ''; });
+    $$('.type, .chip').forEach(function (b) { b.classList.remove('on'); });
+    track.style.transition = 'none'; go(0, true); void track.offsetWidth; track.style.transition = '';
+    setTimeout(function () { $('#ism').focus({ preventScroll: true }); }, 300);
+  }
+  $('#newApp').addEventListener('click', showWizard);
+  $('#topNew').addEventListener('click', showWizard);
 
-  /* tasdiqlangan ro'yxat (jonli) */
-  var data = [], seen = null, filt = '';
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function norm(s) { return String(s).toLowerCase().replace(/[ʻʼ’‘`]/g, "'"); }
-  function render() {
-    var q = norm($('#q').value.trim());
-    $('#cnt').textContent = data.length;
-    var rows = data.filter(function (p) { return (!filt || p.tur === filt) && (!q || norm(p.ism + ' ' + p.lavozim).indexOf(q) > -1); });
-    $('#list').innerHTML = rows.length ? rows.map(function (p) {
-      var t = p.tur === 'Teacher';
-      return '<li class="row' + (seen && !seen[p.ism + '|' + p.lavozim] ? ' new' : '') + '"><div class="who"><b>' + esc(p.ism) + '</b><span>' + esc(p.lavozim) +
-        '</span></div><em style="--c:' + (t ? 'var(--red)' : 'var(--navy)') + '">' + (t ? 'TEACHER' : 'STAFF') + '</em></li>';
-    }).join('') : '<li class="empty">' + (q ? 'Topilmadi. Ro\'yxatda bo\'lmasangiz, yuqoridagi arizani to\'ldiring.' : 'Hozircha bo\'sh.') + '</li>';
-  }
-  function load() {
+  // tasdiqlanganmi: ism Sheet'dagi "Tasdiqlandi" ro'yxatida bormi
+  function norm(s) { return String(s).toLowerCase().replace(/[ʻʼ’‘`]/g, "'").replace(/\s+/g, ' ').trim(); }
+  var timer = null;
+  function poll() {
+    var a = mine(); if (!a.length || a.every(function (x) { return x.ready; })) return;
     fetch(API_URL + '?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) throw 0;
-      data = j.list || []; render();
-      seen = {}; data.forEach(function (p) { seen[p.ism + '|' + p.lavozim] = 1; });
-      var t = new Date(), h = function (n) { return ('0' + n).slice(-2); };
-      $('#upd').textContent = 'Yangilandi ' + h(t.getHours()) + ':' + h(t.getMinutes()) + (j.kutish ? ' · ' + j.kutish + ' ta ariza tasdiqlanishini kutmoqda' : '');
-    }).catch(function () { $('#upd').textContent = 'Ro\'yxat yuklanmadi, qayta urinilmoqda…'; });
+      if (!j.ok) return;
+      var ok = {}; (j.list || []).forEach(function (p) { ok[norm(p.ism)] = 1; });
+      var changed = false;
+      a.forEach(function (x) { if (!x.ready && ok[norm(x.ism)]) { x.ready = true; changed = true; } });
+      if (changed) { save(a); if ($('#stat').classList.contains('on')) showStatus(); }
+    }).catch(function () {});
+    clearTimeout(timer); timer = setTimeout(poll, 15000);
   }
-  $('#q').addEventListener('input', render);
-  document.querySelectorAll('.tab').forEach(function (b) {
-    b.addEventListener('click', function () { document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); }); filt = b.dataset.t; render(); });
-  });
-  paint(badge); if (document.fonts) document.fonts.ready.then(function () { paint(badge); });
-  load();
-  setInterval(function () { if (!document.hidden) load(); }, 15000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+
+  if (mine().length) { showStatus(); poll(); } else { $('#wiz').classList.add('on'); go(0, true); }
 })();
 </script>
 </body>
